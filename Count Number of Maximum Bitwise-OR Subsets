@@ -1,0 +1,15 @@
+class Solution {
+    public int countMaxOrSubsets(int[] nums) {
+        int maxOr = 0;
+        int[] dp = new int[1 << 17];
+        dp[0] = 1;
+
+        for (int num : nums) {
+            for (int or = maxOr; or >= 0; or--) {
+                dp[or | num] += dp[or];
+            }
+            maxOr |= num;
+        }
+        return dp[maxOr];
+    }
+}
