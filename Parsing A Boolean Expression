@@ -1,0 +1,18 @@
+class Solution {
+    private int i = 0;
+
+    public boolean parseBoolExpr(String exp) {
+        char c = exp.charAt(i++);
+        if (c == 't' || c == 'f') return c == 't';
+
+        i++; // skip '('
+        boolean res = (c == '&');
+        while (exp.charAt(i) != ')') {
+            if (exp.charAt(i) == ',') i++;
+            boolean sub = parseBoolExpr(exp);
+            res = c == '!' ? !sub : c == '&' ? res & sub : res | sub;
+        }
+        i++; // skip ')'
+        return res;
+    }
+}
