@@ -1,0 +1,24 @@
+
+class Solution {
+    private Map<String, List<Integer>> memo = new HashMap<>();
+
+    public List<Integer> diffWaysToCompute(String exp) {
+        if (memo.containsKey(exp)) return memo.get(exp);
+        List<Integer> res = new ArrayList<>();
+
+        for (int i = 0; i < exp.length(); i++) {
+            char c = exp.charAt(i);
+            if (c == '+' || c == '-' || c == '*') {
+                for (int l : diffWaysToCompute(exp.substring(0, i))) {
+                    for (int r : diffWaysToCompute(exp.substring(i + 1))) {
+                        res.add(c == '+' ? l + r : c == '-' ? l - r : l * r);
+                    }
+                }
+            }
+        }
+
+        if (res.isEmpty()) res.add(Integer.parseInt(exp));
+        memo.put(exp, res);
+        return res;
+    }
+}
