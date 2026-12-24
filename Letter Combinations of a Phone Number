@@ -1,0 +1,17 @@
+class Solution {
+    private static final String[] MAP = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+
+    public List<String> letterCombinations(String digits) {
+        List<String> ans = new ArrayList<>();
+        if (digits.isEmpty()) return ans;
+        ans.add("");
+        for (char d : digits.toCharArray()) {
+            List<String> next = new ArrayList<>();
+            for (String s : ans)
+            for (char c : MAP[d - '0'].toCharArray())
+            next.add(s + c);
+            ans = next;
+        }
+        return ans;
+    }
+}
